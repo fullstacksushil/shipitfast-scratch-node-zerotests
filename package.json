@@ -1,0 +1,13 @@
+{
+  "name": "shipitfast-scratch-node-zerotests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "postgres": "3.4.7"
+  }
+}

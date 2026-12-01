@@ -1,0 +1,15 @@
+# Throwaway Postgres for the test. Trust auth: a loopback-only port needs no password.
+services:
+  postgres:
+    image: postgres:18.6
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:55441:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      timeout: 5s
+      retries: 30
